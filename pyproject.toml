@@ -1,0 +1,38 @@
+[project]
+name = "simple-ai-agent"
+version = "0.1.0"
+description = "A small AI research agent that teaches tools, memory and context rot"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "python-dotenv>=1.0",
+    "requests>=2.32",
+    "streamlit>=1.50",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6",
+    "nbconvert>=7",
+    "nbformat>=5",
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+# Installs our modules into .venv, so scripts, tests and notebooks can all import them.
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["agent", "context_rot", "llm", "memory", "tools"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["notebook"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
