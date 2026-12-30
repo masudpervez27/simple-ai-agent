@@ -6,6 +6,8 @@ build/
 .ruff_cache/
 .ipynb_checkpoints/
 .env
+.env.*
+!.env.example
 notes.json
 *.md
 !README.md
