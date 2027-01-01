@@ -43,6 +43,7 @@ def read_article(title):
 _OPERATORS = {
     ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
     ast.Div: operator.truediv, ast.Pow: operator.pow, ast.USub: operator.neg,
+    ast.UAdd: operator.pos, ast.Mod: operator.mod,
 }
 
 
@@ -51,14 +52,14 @@ def calculator(expression):
     def solve(node):
         if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
             return node.value
-        if isinstance(node, ast.BinOp):
+        if isinstance(node, ast.BinOp) and type(node.op) in _OPERATORS:
             left, right = solve(node.left), solve(node.right)
             if isinstance(node.op, ast.Pow) and abs(right) > 100:
                 raise ValueError("Exponent too large")
             return _OPERATORS[type(node.op)](left, right)
-        if isinstance(node, ast.UnaryOp):
+        if isinstance(node, ast.UnaryOp) and type(node.op) in _OPERATORS:
             return _OPERATORS[type(node.op)](solve(node.operand))
-        raise ValueError("Only numbers and + - * / ** are allowed")
+        raise ValueError("Only numbers and + - * / % ** are allowed")
 
     return str(solve(ast.parse(expression, mode="eval").body))
 
