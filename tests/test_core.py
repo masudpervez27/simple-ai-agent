@@ -17,6 +17,20 @@ def test_calculator_rejects_code():
         tools.calculator("__import__('os')")
 
 
+def test_calculator_allows_a_leading_plus():
+    assert tools.calculator("+5") == "5"
+
+
+@pytest.mark.parametrize("expression", ["7 // 2", "~5"])
+def test_calculator_rejects_other_operators(expression):
+    with pytest.raises(ValueError, match="Only numbers"):
+        tools.calculator(expression)
+
+
+def test_calculator_remainder():
+    assert tools.calculator("7 % 2") == "1"
+
+
 def test_window_drops_oldest_turns_but_keeps_the_newest():
     history = [{"role": "user", "content": "old " * 500}, {"role": "user", "content": "new"}]
     kept, dropped = memory.fit_to_window(history, limit=100)
